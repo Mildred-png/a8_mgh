@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Actividad 8  - Ejercicio</title>
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #005a87;
+    }
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .chart-container {
+      background-color: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      padding: 15px;
+    }
+  </style>
+  <script type="text/javascript">
+
+    google.charts.load('current', {'packages':['corechart', 'geochart']});
+
+    
+    google.charts.setOnLoadCallback(drawChart1);
+    google.charts.setOnLoadCallback(drawChart2);
+    google.charts.setOnLoadCallback(drawChart3);
+    google.charts.setOnLoadCallback(drawChart4);
+    google.charts.setOnLoadCallback(drawChart5);
+
+    // Gráfico 1: Gráfico de Líneas
+    function drawChart1() {
+      var data = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza (%)', 'Pobreza Extrema (%)'],
+        ['2008', 44.4, 11.0],
+        ['2010', 46.1, 11.3],
+        ['2012', 45.5, 10.9],
+        ['2014', 46.1, 9.5],
+        ['2016', 43.6, 7.6],
+        ['2018', 41.9, 7.4]
+      ]);
+
+      var options = {
+        title: 'Evolución de la Pobreza en México (2008-2018)',
+        curveType: 'function',
+        legend: { position: 'bottom' },
+        colors: ['#005a87', '#c8102e']
+      };
+
+      var chart = new google.visualization.LineChart(document.getElementById('chart_div1'));
+      chart.draw(data, options);
+    }
+
+    // Gráfico 2: Gráfico de Pastel
+    function drawChart2() {
+      var data = google.visualization.arrayToDataTable([
+        ['Rango de Carencias', 'Porcentaje de Población (%)'],
+        ['Con 3 o más carencias', 21.0],
+        ['Con 2 carencias', 22.8],
+        ['Con 1 carencia', 25.9],
+        ['Sin carencias', 30.3]
+      ]);
+
+      var options = {
+        title: 'Distribución de la Población según Carencias Sociales (2018)',
+        is3D: true,
+      };
+
+      var chart = new google.visualization.PieChart(document.getElementById('chart_div2'));
+      chart.draw(data, options);
+    }
+    
+    // Gráfico 3: Gráfico de Barras
+    function drawChart3() {
+        var data = google.visualization.arrayToDataTable([
+            ['Carencia Social', '2008 (%)', '2018 (%)'],
+            ['Rezago educativo', 21.9, 16.9],
+            ['Acceso a servicios de salud', 38.4, 16.2],
+            ['Acceso a seguridad social', 65.0, 57.3],
+            ['Calidad de la vivienda', 17.7, 11.1],
+            ['Servicios básicos en vivienda', 22.9, 19.8],
+            ['Acceso a la alimentación', 21.7, 20.4]
+        ]);
+
+        var options = {
+            title: 'Avances en Carencias Sociales (2008 vs. 2018)',
+            chartArea: {width: '50%'},
+            hAxis: {
+                title: 'Porcentaje de la población',
+                minValue: 0
+            },
+            vAxis: {
+                title: 'Carencia Social'
+            },
+            legend: { position: 'top' },
+            colors: ['#69b3a2', '#404080']
+        };
+
+        var chart = new google.visualization.BarChart(document.getElementById('chart_div3'));
+        chart.draw(data, options);
+    }
+
+    // Gráfico 4: Gráfico de Columnas
+    function drawChart4() {
+        var data = google.visualization.arrayToDataTable([
+            ['Ámbito', 'Pobreza (%)', 'Pobreza Extrema (%)'],
+            ['Urbano', 37.6, 4.7],
+            ['Rural', 55.3, 16.4]
+        ]);
+
+        var options = {
+            title: 'Pobreza por Ingresos en Ámbito Urbano y Rural (2018)',
+            vAxis: {title: 'Porcentaje de Población'},
+            hAxis: {title: 'Ámbito'},
+            legend: { position: 'top' },
+            colors: ['#ff7f0e', '#d62728']
+        };
+
+        var chart = new google.visualization.ColumnChart(document.getElementById('chart_div4'));
+        chart.draw(data, options);
+    }
+
+    // Gráfico 5: GeoChart
+    function drawChart5() {
+      var data = google.visualization.arrayToDataTable([
+        ['State', 'Pobreza (%)'],
+        ['Chiapas', 76.4], ['Guerrero', 66.5], ['Oaxaca', 66.4],
+        ['Veracruz', 61.8], ['Puebla', 58.9], ['Nuevo León', 14.5],
+        ['Baja California Sur', 18.1], ['Baja California', 22.6],
+        ['Coahuila', 22.8], ['Querétaro', 24.5]
+      ]);
+
+      var options = {
+        region: 'MX', 
+        displayMode: 'regions',
+        resolution: 'provinces',
+        colorAxis: {colors: ['#cce5ff', '#005a87']}, 
+        backgroundColor: '#e6f7ff',
+        datalessRegionColor: '#f8f9fa',
+        defaultColor: '#6c757d',
+        title: 'Porcentaje de Población en Pobreza por Entidad Federativa (2018)'      
+      };
+
+      var chart = new google.visualization.GeoChart(document.getElementById('chart_div5'));
+      chart.draw(data, options);
+    }
+  </script>
+</head>
+<body>
+  <h1>Panel de Visualización: Pobreza en México (2008-2018)</h1>
+  <div class="dashboard">
+    <div id="chart_div1" class="chart-container" style="width: 600px; height: 400px;"></div>
+    <div id="chart_div2" class="chart-container" style="width: 600px; height: 400px;"></div>
+    <div id="chart_div3" class="chart-container" style="width: 900px; height: 500px;"></div>
+    <div id="chart_div4" class="chart-container" style="width: 500px; height: 400px;"></div>
+    <div id="chart_div5" class="chart-container" style="width: 900px; height: 500px;"></div>
+  </div>
+</body>
+</html>
